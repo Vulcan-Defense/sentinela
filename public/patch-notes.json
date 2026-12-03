@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-11-26T23:41:45.383Z",
+  "generatedAt": "2026-12-03T04:30:38.700Z",
   "repository": "https://github.com/Vulcan-Defense/vulcan-academy",
   "highlights": [
+    {
+      "version": "Dezembro 2026",
+      "date": "2026-12-03",
+      "title": "Projetos da comunidade e carreira com IA",
+      "summary": "O site ganhou novos caminhos para publicar projetos, aprender a usar IA no trabalho e encontrar apoio em momentos de transição profissional.",
+      "items": [
+        "Projetos pessoais com repositório público agora podem ser enviados por um formulário e aparecem no radar da comunidade.",
+        "Vulcan Atlas ganhou destaque como referência de defesa e inteligência apoiada por IA.",
+        "Guia de mercado de trabalho agora orienta como melhorar tarefas, aproveitar oportunidades e planejar uma transição causada pela IA.",
+        "Comunidade agora direciona para o servidor oficial no Discord.",
+        "Publicações do blog ganharam compartilhamento no LinkedIn e atualização mais confiável."
+      ]
+    },
     {
       "version": "Novembro 2026",
       "date": "2026-11-24",
@@ -82,6 +95,17 @@
     }
   ],
   "commits": [
+    {
+      "hash": "63fd1e15aa123c9ce2138a35ec2d723935ae97f7",
+      "shortHash": "63fd1e1",
+      "date": "2026-11-26T20:42:01-03:00",
+      "message": "Ajusta saudação do painel do aluno",
+      "areas": [
+        "Interface",
+        "Projeto"
+      ],
+      "filesChanged": 3
+    },
     {
       "hash": "fe5046bbfe6cef567e0ece5a9965e15d2313dcb1",
       "shortHash": "fe5046b",
@@ -270,17 +294,6 @@
         "Projeto"
       ],
       "filesChanged": 1
-    },
-    {
-      "hash": "98179c4088dc041bf44135c37a0a55c006e1e669",
-      "shortHash": "98179c4",
-      "date": "2026-11-24T12:39:36-03:00",
-      "message": "Atualização da plataforma",
-      "areas": [
-        "Projeto",
-        "Interface"
-      ],
-      "filesChanged": 6
     }
   ]
 }

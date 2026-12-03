@@ -69,12 +69,7 @@ async function main() {
     xml = await r.text();
   } catch (e) {
     console.error('Falha ao baixar o feed:', e.message);
-    const d = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    d.lastUpdated = new Date().toISOString();
-    d.posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-    fs.writeFileSync(OUT, JSON.stringify(d, null, 2), 'utf8');
-    console.log('Apenas reordenado:', d.lastUpdated);
-    process.exit(0);
+    process.exitCode = 1;
     return;
   }
 
@@ -92,7 +87,14 @@ async function main() {
     posts: [...posts, footer],
   };
 
-  fs.writeFileSync(OUT, JSON.stringify(out, null, 2), 'utf8');
+  const current = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const samePosts = current && JSON.stringify(current.posts) === JSON.stringify(out.posts);
+  if (samePosts && current.profileUrl === out.profileUrl) {
+    console.log('Sem novas publicações no feed.');
+    return;
+  }
+
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log('Atualizado:', out.lastUpdated, '| posts:', posts.length);
 }
 

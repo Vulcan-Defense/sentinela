@@ -50,6 +50,7 @@
                     <p>Repositórios públicos da Vulcan Defense e do hacking-table em um único painel. Acompanhe estrelas, forks, colaboradores e a atividade mais recente de cada projeto.</p>
                     <div class="projects-actions">
                         <a href="#projetos" class="projects-primary-btn">Explorar projetos <span aria-hidden="true">↓</span></a>
+                        <a href="https://github.com/Vulcan-Defense/sentinela/issues/new?template=cadastrar-projeto.yml" class="projects-submit-btn" target="_blank" rel="noopener noreferrer">Cadastrar meu projeto ↗</a>
                         <button type="button" class="projects-refresh-btn" id="projects-refresh">Atualizar do GitHub</button>
                     </div>
                     <p class="projects-update" id="projects-update" aria-live="polite">Carregando dados…</p>
@@ -75,6 +76,18 @@
                 </div>
             </div>
         </header>
+
+        <section class="projects-spotlight" aria-labelledby="atlas-title">
+            <div>
+                <p class="eyebrow">Projeto em destaque · IA aplicada</p>
+                <h2 id="atlas-title">Vulcan Atlas</h2>
+                <p>Um hub de defesa com IA para inteligência pública, análise de riscos e verificação autorizada de URLs, com foco em decisões mais seguras.</p>
+            </div>
+            <div class="projects-spotlight-actions">
+                <a href="https://iavulcan.io/" target="_blank" rel="noopener noreferrer">Conhecer o projeto ↗</a>
+                <a href="https://github.com/Vulcan-Defense/iavulcan" target="_blank" rel="noopener noreferrer">Ver repositório ↗</a>
+            </div>
+        </section>
 
         <section class="leaderboard" id="projetos" aria-labelledby="projects-title">
             <div class="leaderboard-head">
@@ -105,6 +118,7 @@
             <div class="projects-filters" role="group" aria-label="Filtrar projetos por origem">
                 <button type="button" class="projects-filter" data-filter="all" aria-pressed="true">Todos</button>
                 <button type="button" class="projects-filter" data-filter="featured" aria-pressed="false">Em destaque</button>
+                <button type="button" class="projects-filter" data-filter="community" aria-pressed="false">Enviados pela comunidade</button>
                 <button type="button" class="projects-filter" data-filter="Vulcan-Defense" aria-pressed="false">Vulcan Defense</button>
                 <button type="button" class="projects-filter" data-filter="hacking-table" aria-pressed="false">hacking-table</button>
             </div>
@@ -114,6 +128,13 @@
                 <p class="projects-loading">Carregando projetos…</p>
             </div>
             <p class="projects-empty" id="projects-empty" hidden>Nenhum projeto corresponde à busca. Tente outro termo ou remova o filtro.</p>
+        </section>
+
+        <section class="projects-invite" aria-labelledby="submit-project-title">
+            <p class="eyebrow">Vitrine aberta</p>
+            <h2 id="submit-project-title">Seu projeto também pode aparecer aqui.</h2>
+            <p>Envie o link público do repositório no GitHub, uma descrição curta e as tecnologias usadas. Após a validação dos campos, o projeto entra automaticamente no radar da comunidade.</p>
+            <a href="https://github.com/Vulcan-Defense/sentinela/issues/new?template=cadastrar-projeto.yml" target="_blank" rel="noopener noreferrer" class="projects-primary-btn">Abrir formulário no GitHub ↗</a>
         </section>
 
         <section class="projects-method" aria-labelledby="method-title">

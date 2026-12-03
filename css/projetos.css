@@ -90,6 +90,7 @@ body.page-projetos .projects-actions {
 }
 
 body.page-projetos .projects-primary-btn,
+body.page-projetos .projects-submit-btn,
 body.page-projetos .projects-refresh-btn {
     display: inline-flex;
     align-items: center;
@@ -112,6 +113,37 @@ body.page-projetos .projects-refresh-btn {
     border: 1px solid var(--rd-line-strong);
     background: var(--rd-surface-2);
     color: var(--rd-ink-soft);
+}
+
+body.page-projetos .projects-submit-btn {
+    border: 1px solid rgba(198, 255, 79, 0.45);
+    color: var(--rd-lime);
+}
+
+body.page-projetos .projects-spotlight,
+body.page-projetos .projects-invite {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--rd-line-strong);
+    border-radius: 20px;
+    background: linear-gradient(125deg, rgba(198, 255, 79, 0.08), rgba(34, 211, 238, 0.05));
+}
+
+body.page-projetos .projects-spotlight h2,
+body.page-projetos .projects-invite h2 { margin: 0.3rem 0 0.7rem; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+body.page-projetos .projects-spotlight p,
+body.page-projetos .projects-invite p { max-width: 68ch; color: var(--rd-ink-soft); line-height: 1.65; }
+body.page-projetos .projects-spotlight-actions { display: flex; flex-direction: column; gap: 0.6rem; min-width: 12rem; }
+body.page-projetos .projects-spotlight-actions a { color: var(--rd-lime); font-weight: 700; text-decoration: none; }
+body.page-projetos .projects-invite { display: block; margin-top: 3rem; }
+body.page-projetos .projects-invite .projects-primary-btn { margin-top: 0.7rem; }
+
+@media (max-width: 720px) {
+    body.page-projetos .projects-spotlight { align-items: flex-start; flex-direction: column; }
 }
 
 body.page-projetos .projects-refresh-btn:hover:not(:disabled) {

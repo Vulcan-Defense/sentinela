@@ -38,6 +38,15 @@
             .replace(/'/g, '&#39;');
     }
 
+    function safeHttpsUrl(value) {
+        try {
+            var url = new URL(String(value || ''));
+            return url.protocol === 'https:' ? url.href : '';
+        } catch (_) {
+            return '';
+        }
+    }
+
     function daysSince(iso) {
         var time = Date.parse(iso);
         if (isNaN(time)) return 9999;
@@ -62,7 +71,8 @@
 
         var list = state.data.projects.filter(function (project) {
             if (state.filter === 'featured' && !project.featured) return false;
-            if (state.filter !== 'all' && state.filter !== 'featured' && project.owner !== state.filter) return false;
+            if (state.filter === 'community' && !project.community) return false;
+            if (state.filter !== 'all' && state.filter !== 'featured' && state.filter !== 'community' && project.owner !== state.filter) return false;
             if (!query) return true;
             var haystack = [project.name, project.fullName, project.description, project.language]
                 .concat(project.tags || [])
@@ -84,7 +94,9 @@
     }
 
     function cardHtml(project, index) {
-        var badge = project.featured
+        var badge = project.community
+            ? '<span class="project-badge is-community">comunidade</span>'
+            : project.featured
             ? '<span class="project-badge">destaque</span>'
             : project.isFork
                 ? '<span class="project-badge is-fork">fork</span>'
@@ -94,8 +106,9 @@
             return '<span class="project-tag">' + escapeHtml(tag) + '</span>';
         }).join('');
 
-        var homepage = project.homepage
-            ? '<a href="' + escapeHtml(project.homepage) + '" target="_blank" rel="noopener noreferrer">site do projeto ↗</a>'
+        var homepageUrl = safeHttpsUrl(project.homepage);
+        var homepage = homepageUrl
+            ? '<a href="' + escapeHtml(homepageUrl) + '" target="_blank" rel="noopener noreferrer">site do projeto ↗</a>'
             : '';
 
         return '<article class="project-card' + (project.featured ? ' is-featured' : '') + '" data-accent="' + escapeHtml(project.accent || 'lime') + '">' +
@@ -116,7 +129,7 @@
             '</dl>' +
             '<p class="project-meta"><span>' + escapeHtml(project.language) + '</span><span>' + escapeHtml(project.license) + '</span><span>' + escapeHtml(relativeDate(project.pushedAt)) + '</span></p>' +
             '<div class="project-links">' +
-                '<a href="' + escapeHtml(project.url) + '" target="_blank" rel="noopener noreferrer">ver no GitHub ↗</a>' +
+                '<a href="' + escapeHtml(safeHttpsUrl(project.url)) + '" target="_blank" rel="noopener noreferrer">ver no GitHub ↗</a>' +
                 homepage +
             '</div>' +
         '</article>';
@@ -228,12 +241,42 @@
 
     els.refresh.addEventListener('click', refresh);
 
-    fetch('data/projetos.json', { cache: 'no-store' })
-        .then(function (response) {
+    function issueField(body, heading) {
+        var re = new RegExp('###\\s+' + heading + '\\s+([\\s\\S]*?)(?=\\n###|$)', 'i');
+        var match = String(body || '').match(re);
+        return match ? match[1].trim() : '';
+    }
+
+    function communityProject(issue) {
+        var repoUrl = issueField(issue.body, 'Repositório GitHub');
+        var match = repoUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/?$/);
+        if (!match) return null;
+        var tags = issueField(issue.body, 'Tecnologias ou temas').split(',').map(function (tag) { return tag.trim(); }).filter(Boolean).slice(0, 5);
+        return {
+            slug: 'community-' + issue.number,
+            name: issueField(issue.body, 'Nome do projeto') || match[2],
+            owner: match[1], fullName: match[1] + '/' + match[2],
+            description: issueField(issue.body, 'Descrição'),
+            url: repoUrl, homepage: issueField(issue.body, 'Site ou demonstração'),
+            language: 'Comunidade', stars: 0, forks: 0, collaborators: 0,
+            pushedAt: issue.updated_at, license: 'Consulte o repositório',
+            tags: tags, community: true, accent: 'cyan'
+        };
+    }
+
+    Promise.all([
+        fetch('data/projetos.json', { cache: 'no-store' }).then(function (response) {
             if (!response.ok) throw new Error('HTTP ' + response.status);
             return response.json();
-        })
-        .then(function (data) {
+        }),
+        fetch('https://api.github.com/repos/Vulcan-Defense/sentinela/issues?state=open&per_page=100', {
+            headers: { Accept: 'application/vnd.github+json' }
+        }).then(function (response) { return response.ok ? response.json() : []; }).catch(function () { return []; })
+    ])
+        .then(function (results) {
+            var data = results[0];
+            var submitted = results[1].filter(function (issue) { return !issue.pull_request && /^\[Projeto\]/i.test(issue.title); }).map(communityProject).filter(Boolean);
+            data.projects = data.projects.concat(submitted);
             state.data = data;
             render();
         })

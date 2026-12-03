@@ -122,14 +122,18 @@
                 const html = sorted.map(p => {
                     const href = safePostHref(p.url);
                     if (!href) return '';
+                    const share = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(href);
                     return `
-                    <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="post-card">
+                    <article class="post-card">
+                    <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">
                         <p>${esc(p.text)}</p>
                         <span class="post-meta">${esc(p.meta)}</span>
-                    </a>`;
+                    </a>
+                    <a class="post-share" href="${esc(share)}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar esta publicação no LinkedIn">Compartilhar no LinkedIn ↗</a>
+                    </article>`;
                 }).filter(Boolean).join('');
                 c.innerHTML = html || '<div class="posts-loading">Nenhuma publicação.</div>';
-                i.textContent = 'Atualizado ' + fmtTime(data.lastUpdated) + ' · próxima verificação em 2 min';
+                i.textContent = 'Feed sincronizado ' + fmtTime(data.lastUpdated);
             }
 
             async function load() {

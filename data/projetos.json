@@ -7,6 +7,26 @@
   ],
   "projects": [
     {
+      "slug": "iavulcan",
+      "name": "Vulcan Atlas",
+      "owner": "Vulcan-Defense",
+      "fullName": "Vulcan-Defense/iavulcan",
+      "description": "Hub de defesa com IA para inteligência pública, análise de riscos e verificação autorizada de URLs.",
+      "url": "https://github.com/Vulcan-Defense/iavulcan",
+      "homepage": "https://iavulcan.io/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "collaborators": 0,
+      "issues": 0,
+      "pushedAt": "2026-12-03T00:00:00Z",
+      "license": "Consulte o repositório",
+      "isFork": false,
+      "tags": ["IA", "Defesa", "Inteligência"],
+      "featured": true,
+      "accent": "cyan"
+    },
+    {
       "slug": "crptochat-oss",
       "name": "CriptoChat OSS",
       "owner": "hacking-table",

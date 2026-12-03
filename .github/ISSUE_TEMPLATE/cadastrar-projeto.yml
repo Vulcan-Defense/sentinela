@@ -1,0 +1,44 @@
+name: Cadastrar projeto da comunidade
+description: Envie um projeto pessoal com repositório público no GitHub para aparecer no radar.
+title: "[Projeto] "
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do projeto
+      placeholder: Exemplo: Meu laboratório de segurança
+    validations:
+      required: true
+  - type: input
+    id: repositorio
+    attributes:
+      label: Repositório GitHub
+      description: Use a URL completa de um repositório público.
+      placeholder: https://github.com/usuario/projeto
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: Explique em poucas linhas o problema resolvido e para quem o projeto é útil.
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site ou demonstração
+      placeholder: https://exemplo.com
+  - type: input
+    id: tecnologias
+    attributes:
+      label: Tecnologias ou temas
+      description: Separe os termos por vírgulas.
+      placeholder: Python, IA, segurança
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: O repositório é público e posso compartilhá-lo na vitrine da comunidade.
+          required: true
